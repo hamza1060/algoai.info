@@ -34,81 +34,88 @@
             background-color: var(--bg-light);
             line-height: 1.6;
             overflow-x: hidden;
+            width: 100%;
         }
 
         h1, h2, h3, .logo { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
 
-        /* --- REVEAL ANIMATIONS SYSTEM --- */
+        /* --- ANIMATION BASE STATES --- */
         .reveal { 
             opacity: 0; 
             transform: translateY(40px); 
-            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform, opacity;
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
         .reveal-left { 
             opacity: 0; 
-            transform: translateX(-40px); 
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(-50px); 
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
         .reveal-right { 
             opacity: 0; 
-            transform: translateX(40px); 
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(50px); 
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        .visible { 
-            opacity: 1 !important; 
-            transform: translate(0, 0) !important; 
-        }
+        .visible { opacity: 1 !important; transform: translate(0, 0) !important; }
 
         /* --- NAVIGATION --- */
         header {
             position: fixed;
             top: 0; width: 100%;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
             z-index: 1000;
         }
 
-        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-        .logo { font-size: 1.6rem; font-weight: 800; color: var(--dark); text-decoration: none; transition: var(--transition); }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 72px; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--dark); text-decoration: none; transition: var(--transition); }
         .logo:hover { opacity: 0.7; }
         
-        .nav-links { display: flex; gap: 2.5rem; }
-        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; font-size: 0.95rem; transition: var(--transition); position: relative; }
-        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-main); 
+            font-weight: 500; 
+            font-size: 0.9rem; 
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: var(--transition);
+        }
         .nav-links a:hover::after { width: 100%; }
 
-        .btn { padding: 0.8rem 2rem; border-radius: 100px; font-weight: 600; text-decoration: none; transition: var(--transition); display: inline-block; border: none; cursor: pointer; text-align: center; }
+        .btn { padding: 0.7rem 1.5rem; border-radius: 100px; font-weight: 600; text-decoration: none; transition: var(--transition); display: inline-block; border: none; cursor: pointer; text-align: center; }
         .btn-primary { background: var(--dark); color: white; }
-        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.15); background: #000; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
 
         /* --- HERO --- */
-        .hero { padding: 220px 0 120px; text-align: center; background: radial-gradient(circle at top right, #f8fafc 0%, #ffffff 100%); }
-        .hero h1 { font-size: 4.8rem; line-height: 1.1; margin-bottom: 1.5rem; color: var(--dark); }
-        .hero p { font-size: 1.3rem; color: var(--text-muted); max-width: 750px; margin: 0 auto 3rem; }
+        .hero { padding: 180px 0 100px; text-align: center; }
+        .hero h1 { 
+            font-size: clamp(2.5rem, 8vw, 4.5rem); 
+            line-height: 1.1; 
+            margin-bottom: 1.5rem; 
+            padding: 0 1rem;
+        }
+        .hero p { font-size: clamp(1.1rem, 4vw, 1.25rem); color: var(--text-muted); max-width: 700px; margin: 0 auto 2.5rem; padding: 0 1.5rem; }
+
+        /* --- SECTIONS --- */
+        section { padding: 100px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
 
         /* --- ABOUT --- */
-        section { padding: 120px 0; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-        .about-image { width: 100%; border-radius: var(--radius-lg); transition: var(--transition); }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-image { width: 100%; border-radius: var(--radius-lg); height: auto; display: block; transition: var(--transition); }
         .about-image:hover { transform: scale(1.02); }
-        .about-text h2 { font-size: 3rem; margin-bottom: 1.5rem; line-height: 1.2; }
-        .about-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .about-text h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; line-height: 1.2; }
 
         /* --- BENTO SERVICES --- */
-        .section-header { text-align: center; margin-bottom: 5rem; }
-        .section-header h2 { font-size: 3.5rem; font-weight: 800; }
-        
         .bento-grid {
             display: grid;
             grid-template-columns: repeat(12, 1fr);
-            grid-auto-rows: 380px;
+            grid-auto-rows: minmax(350px, auto);
             gap: 1.5rem;
         }
 
@@ -120,16 +127,16 @@
             position: relative;
             transition: var(--transition);
             display: flex;
+            flex-direction: row;
         }
 
-        .bento-card:hover { border-color: var(--primary); transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.06); }
-        .bento-card:hover .bento-image { transform: scale(1.1); }
+        .bento-card:hover { border-color: var(--primary); transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+        .bento-card:hover .bento-image { transform: scale(1.08); }
 
-        .bento-content { padding: 3.5rem; z-index: 2; width: 60%; display: flex; flex-direction: column; justify-content: center; }
-        .bento-card h3 { font-size: 2rem; margin-bottom: 1rem; color: var(--dark); }
-        .bento-card p { color: var(--text-muted); font-size: 1.1rem; }
-
-        .bento-image-container { position: absolute; right: 0; top: 0; width: 50%; height: 100%; z-index: 1; overflow: hidden; }
+        .bento-content { padding: 3rem; z-index: 2; width: 60%; align-self: center; transition: var(--transition); }
+        .bento-card h3 { font-size: 1.85rem; margin-bottom: 0.75rem; color: var(--dark); }
+        
+        .bento-image-container { position: absolute; right: 0; top: 0; width: 45%; height: 100%; z-index: 1; overflow: hidden; }
         .bento-image {
             width: 100%; height: 100%; object-fit: cover;
             transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -140,58 +147,58 @@
         .card-wide { grid-column: span 7; }
         .card-narrow { grid-column: span 5; }
 
-        /* --- WHY CHOOSE US --- */
-        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
-        .why-item { padding: 2.5rem; border-radius: var(--radius-md); background: #fcfcfd; border: 1px solid var(--border); transition: var(--transition); }
-        .why-item:hover { border-color: var(--primary); background: #fff; transform: translateY(-5px); }
-        .why-item h4 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--primary); }
-
-        /* --- PRODUCTS --- */
-        .products-banner {
-            background: #0f172a; color: white; border-radius: var(--radius-lg);
-            padding: 8rem 2rem; text-align: center; position: relative; overflow: hidden;
+        /* --- CONTACT SECTION (DIRECT) --- */
+        .contact-details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
         }
-        .products-banner h2 { font-size: 3.5rem; margin-bottom: 1.5rem; position: relative; z-index: 2; }
-        .products-banner p { opacity: 0.8; max-width: 750px; margin: 0 auto; font-size: 1.2rem; position: relative; z-index: 2; }
 
-        /* --- CONTACT --- */
-        .contact-box {
-            display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem;
-            padding: 5rem; border-radius: var(--radius-lg); border: 1px solid var(--border); background: #fff;
-        }
-        .form-group { margin-bottom: 1.5rem; }
-        label { display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--dark); }
-        input, textarea {
-            width: 100%; padding: 1.2rem; border: 1px solid #e2e8f0;
-            border-radius: 16px; font-family: inherit; transition: var(--transition); background: #f8fafc;
-        }
-        input:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 5px var(--primary-soft); }
-
-        /* Success Message UI */
-        #form-status {
-            display: none;
-            margin-top: 1.5rem;
-            padding: 1rem;
-            background: #dcfce7;
-            color: #166534;
-            border-radius: 12px;
-            font-weight: 500;
+        .contact-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 3rem 1.5rem;
+            border-radius: var(--radius-lg);
             text-align: center;
-            animation: fadeInUp 0.5s ease;
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        footer { padding: 6rem 0 4rem; border-top: 1px solid var(--border); text-align: center; background: #fcfcfd; }
+        .contact-item:hover { border-color: var(--primary); transform: translateY(-10px); background: #fff; box-shadow: 0 25px 50px rgba(0,0,0,0.08); }
+        .contact-icon { font-size: 2.2rem; margin-bottom: 1.5rem; background: var(--primary-soft); width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: var(--transition); }
+        .contact-item:hover .contact-icon { transform: rotate(10deg) scale(1.1); }
+        
+        .contact-item h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .contact-item p { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; }
+        .contact-link-label { color: var(--primary); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
 
-        /* --- MOBILE --- */
-        @media (max-width: 1024px) {
-            .about-content, .contact-box { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 2rem; }
-            .card-wide, .card-narrow { grid-column: span 12; }
-            .bento-card { flex-direction: column; height: auto; }
-            .bento-content { width: 100%; padding: 3rem 2rem; }
-            .bento-image-container { position: relative; width: 100%; height: 300px; }
-            .bento-image { mask-image: none; -webkit-mask-image: none; }
-            .hero h1 { font-size: 3.2rem; }
+        /* --- FOOTER --- */
+        footer { padding: 80px 0 40px; border-top: 1px solid var(--border); text-align: center; background: #fcfcfd; }
+
+        /* --- MOBILE RESPONSIVE FIXES --- */
+        @media (max-width: 968px) {
             .nav-links { display: none; }
+            .about-content { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+            
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .card-wide, .card-narrow { grid-column: span 1; }
+            .bento-card { flex-direction: column; }
+            .bento-content { width: 100%; padding: 2.5rem 1.5rem; }
+            .bento-image-container { position: relative; width: 100%; height: 250px; }
+            .bento-image { mask-image: none; -webkit-mask-image: none; }
+            
+            .contact-details-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 140px 0 60px; }
+            section { padding: 70px 0; }
+            .bento-card h3 { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -205,9 +212,8 @@
                 <a href="#about">About</a>
                 <a href="#services">Services</a>
                 <a href="#products">Products</a>
-                <a href="#contact">Contact</a>
             </div>
-            <a href="#contact" class="btn btn-primary" style="padding: 0.7rem 1.8rem; font-size: 0.9rem;">Contact Us</a>
+            <a href="#contact" class="btn btn-primary">Contact</a>
         </nav>
     </header>
 
@@ -230,87 +236,59 @@
                     <div class="about-text reveal-left">
                         <h2>Innovation in Every <br>Line of Code</h2>
                         <p>Algo AI (SMC-Private) Limited is a registered IT company in Pakistan with a product-first mindset. We don't just build apps; we architect scalable digital assets.</p>
-                        <p>Our team focuses on clean, high-performance mobile software, ensuring that every project we touch is built for long-term growth and technical excellence.</p>
+                        <p>Our team focuses on clean, high-performance mobile software, ensuring that every project we touch is built for long-term growth.</p>
                     </div>
                     <div class="reveal-right">
-                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800" alt="About Algo AI" class="about-image">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800" alt="Team Collaboration" class="about-image">
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- SERVICES -->
-        <section id="services">
+        <section id="services" style="background: #fafafa;">
             <div class="container">
-                <div class="section-header reveal">
-                    <h2>Core Services</h2>
-                </div>
+                <h2 class="reveal" style="font-size: 2.5rem; text-align: center; margin-bottom: 4rem;">Core Services</h2>
                 <div class="bento-grid">
+                    <!-- Service 1 -->
                     <div class="bento-card card-wide reveal">
                         <div class="bento-content">
                             <h3>Mobile Development</h3>
-                            <p>End-to-end native iOS and Android development using Swift and Kotlin.</p>
+                            <p>End-to-end native iOS and Android development using Swift and Kotlin for premium performance.</p>
                         </div>
                         <div class="bento-image-container">
-                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80&w=800" alt="Mobile Apps" class="bento-image">
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80&w=800" alt="Mobile Development" class="bento-image">
                         </div>
                     </div>
-
+                    <!-- Service 2 -->
                     <div class="bento-card card-narrow reveal">
                         <div class="bento-content">
                             <h3>Product Strategy</h3>
-                            <p>Data-backed roadmaps and intuitive UX designs.</p>
+                            <p>Turning concepts into data-backed roadmaps and intuitive UX designs.</p>
                         </div>
                         <div class="bento-image-container">
-                            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&q=80&w=600" alt="Strategy Planning" class="bento-image">
+                            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&q=80&w=600" alt="Product Strategy" class="bento-image">
                         </div>
                     </div>
-
+                    <!-- Service 3 -->
                     <div class="bento-card card-narrow reveal">
                         <div class="bento-content">
                             <h3>AI Solutions</h3>
-                            <p>Intelligent machine learning integration for mobile.</p>
+                            <p>Integrating machine learning directly into your mobile ecosystem for smarter experiences.</p>
                         </div>
                         <div class="bento-image-container">
-                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=600" alt="AI Technology" class="bento-image">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=600" alt="AI Solutions" class="bento-image">
                         </div>
                     </div>
-
+                    <!-- Service 4 -->
                     <div class="bento-card card-wide reveal">
                         <div class="bento-content">
                             <h3>Maintenance & Scaling</h3>
-                            <p>Optimizing infrastructure to support millions of concurrent users.</p>
+                            <p>Optimizing infrastructure to support concurrent millions of users with zero downtime.</p>
                         </div>
                         <div class="bento-image-container">
-                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="Cloud Infrastructure" class="bento-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="Scaling" class="bento-image">
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WHY CHOOSE US -->
-        <section id="why">
-            <div class="container">
-                <div class="section-header reveal">
-                    <h2>Why Algo AI?</h2>
-                </div>
-                <div class="why-grid">
-                    <div class="why-item reveal">
-                        <h4>Product-Focused</h4>
-                        <p>We prioritize engineering that solves real business problems and user needs.</p>
-                    </div>
-                    <div class="why-item reveal">
-                        <h4>Scalable Design</h4>
-                        <p>Architectures built to handle growth from day one without technical debt.</p>
-                    </div>
-                    <div class="why-item reveal">
-                        <h4>Optimization</h4>
-                        <p>Fluid interactions and lightning-fast performance across all mobile devices.</p>
-                    </div>
-                    <div class="why-item reveal">
-                        <h4>Tech Vision</h4>
-                        <p>We stay ahead of mobile trends to give your products a competitive advantage.</p>
                     </div>
                 </div>
             </div>
@@ -319,45 +297,43 @@
         <!-- PRODUCTS -->
         <section id="products">
             <div class="container">
-                <div class="products-banner reveal">
-                    <h2>Products in Development</h2>
-                    <p>We are currently engineering a suite of proprietary mobile tools focused on AI-enhanced productivity. Launching globally in 2026.</p>
+                <div style="background: #0f172a; color: white; border-radius: var(--radius-lg); padding: 6rem 2rem; text-align: center;" class="reveal">
+                    <h2 style="font-size: 2.8rem; margin-bottom: 1.5rem;">Products in Development</h2>
+                    <p style="opacity: 0.8; max-width: 700px; margin: 0 auto; font-size: 1.2rem;">We are currently engineering a proprietary suite of AI-enhanced productivity tools. Stay tuned for our 2026 launch.</p>
                 </div>
             </div>
         </section>
 
-        <!-- CONTACT -->
+        <!-- CONTACT (DIRECT) -->
         <section id="contact">
             <div class="container">
-                <div class="contact-box reveal">
-                    <div>
-                        <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">Let's Talk</h2>
-                        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">Ready to discuss your vision? Our team is available for technical consultations.</p>
-                        <div style="font-size: 1.1rem;">
-                            <p style="margin-bottom: 0.8rem;"><strong>Phone:</strong> +92319-5601060</p>
-                            <p><strong>Email:</strong> support@algoai.info</p>
-                        </div>
-                    </div>
+                <h2 class="reveal" style="font-size: 2.5rem; text-align: center; margin-bottom: 1rem;">Get in Touch</h2>
+                <p class="reveal" style="text-align: center; color: var(--text-muted); margin-bottom: 4rem;">Discuss your next mobile innovation with our expert team.</p>
+                
+                <div class="contact-details-grid">
+                    <!-- Email -->
+                    <a href="mailto:support@algoai.info" class="contact-item reveal">
+                        <div class="contact-icon">✉</div>
+                        <h3>Email</h3>
+                        <p>support@algoai.info</p>
+                        <span class="contact-link-label">Send Email →</span>
+                    </a>
                     
-                    <!-- Formspree Backend Connection -->
-                    <form id="contact-form" action="https://formspree.io/f/support@algoai.info" method="POST">
-                        <div class="form-group">
-                            <label>Name</label>
-                            <input type="text" name="name" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" name="email" placeholder="email@company.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Message</label>
-                            <textarea name="message" rows="5" placeholder="How can we help?" required></textarea>
-                        </div>
-                        <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; padding: 1.2rem;">Send Message</button>
-                        
-                        <!-- Success Feedback -->
-                        <div id="form-status">Your message was sent! We will get back to you shortly.</div>
-                    </form>
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/923195601060" class="contact-item reveal" target="_blank">
+                        <div class="contact-icon" style="background: #dcfce7; color: #16a34a;">💬</div>
+                        <h3>WhatsApp</h3>
+                        <p>+92 319-5601060</p>
+                        <span class="contact-link-label" style="color: #16a34a;">Message Us →</span>
+                    </a>
+
+                    <!-- Phone -->
+                    <a href="tel:+923195601060" class="contact-item reveal">
+                        <div class="contact-icon">📞</div>
+                        <h3>Call</h3>
+                        <p>+92 319-5601060</p>
+                        <span class="contact-link-label">Call Now →</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -365,58 +341,31 @@
 
     <footer>
         <div class="container">
-            <p style="font-weight: 800; color: var(--dark); font-size: 1.6rem; margin-bottom: 0.5rem;">Algo AI</p>
+            <p style="font-weight: 800; color: var(--dark); font-size: 1.5rem; margin-bottom: 0.5rem;">Algo AI</p>
             <p style="color: var(--text-muted); font-weight: 500;">Algo AI (SMC-Private) Limited | Pakistan</p>
-            <p style="color: var(--text-muted); margin-top: 0.5rem;">+92319-5601060 | support@algoai.info</p>
-            <div style="margin-top: 4rem; font-size: 0.9rem; color: #94a3b8;">
+            <div style="margin-top: 2.5rem; font-size: 0.85rem; color: #94a3b8;">
                 &copy; 2026 Algo AI. All rights reserved.
             </div>
         </div>
     </footer>
 
     <script>
-        // --- 1. Form Submission Animation ---
-        const contactForm = document.getElementById('contact-form');
-        const statusDiv = document.getElementById('form-status');
-        const submitBtn = document.getElementById('submit-btn');
-
-        contactForm.onsubmit = async (e) => {
-            e.preventDefault();
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Sending...";
-
-            const formData = new FormData(contactForm);
-            
-            try {
-                const response = await fetch(contactForm.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                });
-
-                if (response.ok) {
-                    statusDiv.style.display = 'block';
-                    contactForm.reset();
-                    submitBtn.innerText = "Message Sent";
-                    submitBtn.style.background = "#16a34a"; // Success Green
-                } else {
-                    throw new Error();
-                }
-            } catch (err) {
-                alert("Something went wrong. Please try emailing us directly.");
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Send Message";
-            }
+        // Use IntersectionObserver to trigger staggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
         };
 
-        // --- 2. Scroll Animation Logic ---
-        const observerOptions = { threshold: 0.15 };
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.classList.add('visible');
-                    }, index * 100); 
+                    // Staggering effect for elements in a grid
+                    const parent = entry.target.parentElement;
+                    if (parent.classList.contains('bento-grid') || parent.classList.contains('contact-details-grid')) {
+                        const index = Array.from(parent.children).indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${index * 0.15}s`;
+                    }
+                    entry.target.classList.add('visible');
                 }
             });
         }, observerOptions);
