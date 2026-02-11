@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Algo AI (SMC-Private) Limited - Premium Mobile Application Product Development in Pakistan.">
+    <title>Algo AI | Building Intelligent Mobile Experiences</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-soft: #eef2ff;
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-light: #ffffff;
+            --border: rgba(226, 232, 240, 0.8);
+            --radius-lg: 32px;
+            --radius-md: 20px;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
+
+        /* --- REVEAL ANIMATIONS SYSTEM --- */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(40px); 
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        
+        .reveal-left { 
+            opacity: 0; 
+            transform: translateX(-40px); 
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right { 
+            opacity: 0; 
+            transform: translateX(40px); 
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .visible { 
+            opacity: 1 !important; 
+            transform: translate(0, 0) !important; 
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .logo { font-size: 1.6rem; font-weight: 800; color: var(--dark); text-decoration: none; transition: var(--transition); }
+        .logo:hover { opacity: 0.7; }
+        
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; font-size: 0.95rem; transition: var(--transition); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn { padding: 0.8rem 2rem; border-radius: 100px; font-weight: 600; text-decoration: none; transition: var(--transition); display: inline-block; border: none; cursor: pointer; }
+        .btn-primary { background: var(--dark); color: white; }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.15); background: #000; }
+
+        /* --- HERO --- */
+        .hero { padding: 220px 0 120px; text-align: center; background: radial-gradient(circle at top right, #f8fafc 0%, #ffffff 100%); }
+        .hero h1 { font-size: 4.8rem; line-height: 1.1; margin-bottom: 1.5rem; color: var(--dark); }
+        .hero p { font-size: 1.3rem; color: var(--text-muted); max-width: 750px; margin: 0 auto 3rem; }
+
+        /* --- ABOUT --- */
+        section { padding: 120px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .about-image { width: 100%; border-radius: var(--radius-lg); transition: var(--transition); }
+        .about-image:hover { transform: scale(1.02); }
+        .about-text h2 { font-size: 3rem; margin-bottom: 1.5rem; line-height: 1.2; }
+        .about-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+        /* --- BENTO SERVICES --- */
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-header h2 { font-size: 3.5rem; font-weight: 800; }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 380px;
+            gap: 1.5rem;
+        }
+
+        .bento-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            display: flex;
+        }
+
+        .bento-card:hover { border-color: var(--primary); transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.06); }
+        .bento-card:hover .bento-image { transform: scale(1.1); }
+
+        .bento-content { padding: 3.5rem; z-index: 2; width: 60%; display: flex; flex-direction: column; justify-content: center; }
+        .bento-card h3 { font-size: 2rem; margin-bottom: 1rem; color: var(--dark); }
+        .bento-card p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .bento-image-container { position: absolute; right: 0; top: 0; width: 50%; height: 100%; z-index: 1; overflow: hidden; }
+        .bento-image {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            mask-image: linear-gradient(to left, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);
+        }
+
+        .card-wide { grid-column: span 7; }
+        .card-narrow { grid-column: span 5; }
+
+        /* --- WHY CHOOSE US --- */
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .why-item { padding: 2.5rem; border-radius: var(--radius-md); background: #fcfcfd; border: 1px solid var(--border); transition: var(--transition); }
+        .why-item:hover { border-color: var(--primary); background: #fff; transform: translateY(-5px); }
+        .why-item h4 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--primary); }
+
+        /* --- PRODUCTS --- */
+        .products-banner {
+            background: #0f172a; color: white; border-radius: var(--radius-lg);
+            padding: 8rem 2rem; text-align: center; position: relative; overflow: hidden;
+        }
+        .products-banner h2 { font-size: 3.5rem; margin-bottom: 1.5rem; position: relative; z-index: 2; }
+        .products-banner p { opacity: 0.8; max-width: 750px; margin: 0 auto; font-size: 1.2rem; position: relative; z-index: 2; }
+
+        /* --- CONTACT --- */
+        .contact-box {
+            display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem;
+            padding: 5rem; border-radius: var(--radius-lg); border: 1px solid var(--border); background: #fff;
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+        input, textarea {
+            width: 100%; padding: 1.2rem; border: 1px solid #e2e8f0;
+            border-radius: 16px; font-family: inherit; transition: var(--transition); background: #f8fafc;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 5px var(--primary-soft); }
+
+        footer { padding: 6rem 0 4rem; border-top: 1px solid var(--border); text-align: center; background: #fcfcfd; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 1024px) {
+            .about-content, .contact-box { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 2rem; }
+            .card-wide, .card-narrow { grid-column: span 12; }
+            .bento-card { flex-direction: column; height: auto; }
+            .bento-content { width: 100%; padding: 3rem 2rem; }
+            .bento-image-container { position: relative; width: 100%; height: 300px; }
+            .bento-image { mask-image: none; -webkit-mask-image: none; }
+            .hero h1 { font-size: 3.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo">Algo AI</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="btn btn-primary" style="padding: 0.7rem 1.8rem; font-size: 0.9rem;">Contact Us</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1 class="reveal">Building Intelligent <br>Mobile Experiences</h1>
+                <p class="reveal">Algo AI (SMC-Private) Limited specializes in high-performance product engineering and scalable mobile architectures for the global market.</p>
+                <div class="reveal">
+                    <a href="#contact" class="btn btn-primary">Work With Us</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text reveal-left">
+                        <h2>Innovation in Every <br>Line of Code</h2>
+                        <p>Algo AI (SMC-Private) Limited is a registered IT company in Pakistan with a product-first mindset. We don't just build apps; we architect scalable digital assets.</p>
+                        <p>Our team focuses on clean, high-performance mobile software, ensuring that every project we touch is built for long-term growth and technical excellence.</p>
+                    </div>
+                    <div class="reveal-right">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800" alt="About Algo AI" class="about-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Core Services</h2>
+                </div>
+                <div class="bento-grid">
+                    <div class="bento-card card-wide reveal">
+                        <div class="bento-content">
+                            <h3>Mobile Development</h3>
+                            <p>End-to-end native iOS and Android development using Swift and Kotlin.</p>
+                        </div>
+                        <div class="bento-image-container">
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80&w=800" alt="Mobile Apps" class="bento-image">
+                        </div>
+                    </div>
+
+                    <div class="bento-card card-narrow reveal">
+                        <div class="bento-content">
+                            <h3>Product Strategy</h3>
+                            <p>Data-backed roadmaps and intuitive UX designs.</p>
+                        </div>
+                        <div class="bento-image-container">
+                            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&q=80&w=600" alt="Strategy Planning" class="bento-image">
+                        </div>
+                    </div>
+
+                    <div class="bento-card card-narrow reveal">
+                        <div class="bento-content">
+                            <h3>AI Solutions</h3>
+                            <p>Intelligent machine learning integration for mobile.</p>
+                        </div>
+                        <div class="bento-image-container">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=600" alt="AI Technology" class="bento-image">
+                        </div>
+                    </div>
+
+                    <div class="bento-card card-wide reveal">
+                        <div class="bento-content">
+                            <h3>Maintenance & Scaling</h3>
+                            <p>Optimizing infrastructure to support millions of concurrent users.</p>
+                        </div>
+                        <div class="bento-image-container">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="Cloud Infrastructure" class="bento-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section id="why">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Why Algo AI?</h2>
+                </div>
+                <div class="why-grid">
+                    <div class="why-item reveal">
+                        <h4>Product-Focused</h4>
+                        <p>We prioritize engineering that solves real business problems and user needs.</p>
+                    </div>
+                    <div class="why-item reveal">
+                        <h4>Scalable Design</h4>
+                        <p>Architectures built to handle growth from day one without technical debt.</p>
+                    </div>
+                    <div class="why-item reveal">
+                        <h4>Optimization</h4>
+                        <p>Fluid interactions and lightning-fast performance across all mobile devices.</p>
+                    </div>
+                    <div class="why-item reveal">
+                        <h4>Tech Vision</h4>
+                        <p>We stay ahead of mobile trends to give your products a competitive advantage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="products">
+            <div class="container">
+                <div class="products-banner reveal">
+                    <h2>Products in Development</h2>
+                    <p>We are currently engineering a suite of proprietary mobile tools focused on AI-enhanced productivity. Launching globally in 2026.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-box reveal">
+                    <div>
+                        <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">Let's Talk</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">Ready to discuss your vision? Our team is available for technical consultations.</p>
+                        <div style="font-size: 1.1rem;">
+                            <p style="margin-bottom: 0.8rem;"><strong>Phone:</strong> +92340-4004660</p>
+                            <p><strong>Email:</strong> support@algoai.info</p>
+                        </div>
+                    </div>
+                    <form onsubmit="return false;">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="email@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="5" placeholder="How can we help?"></textarea>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; padding: 1.2rem;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p style="font-weight: 800; color: var(--dark); font-size: 1.6rem; margin-bottom: 0.5rem;">Algo AI</p>
+            <p style="color: var(--text-muted); font-weight: 500;">Algo AI (SMC-Private) Limited | Pakistan</p>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">+92340-4004660 | support@algoai.info</p>
+            <div style="margin-top: 4rem; font-size: 0.9rem; color: #94a3b8;">
+                &copy; 2026 Algo AI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Intersection Observer for Staggered Animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Add a small staggered delay for elements appearing in groups
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
